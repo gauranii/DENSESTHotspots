@@ -1,5 +1,8 @@
 # DENSESTHotspots: Discrete Empirical Null for Sparse Estimation and Simultaneous Testing for Hotspots
 
+[![CI](https://github.com/gauranii/DENSESTHotspots/actions/workflows/ci.yml/badge.svg)](https://github.com/gauranii/DENSESTHotspots/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Code for
 
 > Gauran, I. I. M., Park, J., Lim, J., Park, D., Zylstra, J., Peterson, T.,
@@ -7,6 +10,17 @@ Code for
 > Zero-Inflated Discrete Mixture Distributions and its Application to Protein
 > Domain Data. *Biometrics* 74:458-471.
 > [doi.org/10.1111/biom.12779](https://doi.org/10.1111/biom.12779)
+
+One command rebuilds the tables and figures, checks them against the paper
+and runs the tests (needs [Nix](https://nixos.org) with flakes):
+
+```sh
+nix flake check
+```
+
+Outputs that need the protein data file are skipped without it (see Data).
+
+To cite, see [Citation](#citation). The code is under the MIT License.
 
 ## The idea
 
@@ -79,4 +93,24 @@ software versions.
 
 ## Citation
 
-Please cite the paper above when you use this code.
+Please cite the paper when you use this code:
+
+```bibtex
+@article{gauran2018empirical,
+  author  = {Gauran, I. I. M. and Park, J. and Lim, J. and Park, D. and Zylstra, J. and Peterson, T. and Kann, M. and Spouge, J. L.},
+  title   = {Empirical Null Estimation Using Zero-Inflated Discrete Mixture Distributions and its Application to Protein Domain Data},
+  journal = {Biometrics},
+  volume  = {74},
+  pages   = {458--471},
+  year    = {2018},
+  doi     = {10.1111/biom.12779}
+}
+```
+
+`CITATION.cff` holds the same reference, so GitHub shows it under "Cite this
+repository".
+
+## License
+
+The code is under the MIT License ([LICENSE](LICENSE)). The mutation data
+are not part of the repository (see Data).
