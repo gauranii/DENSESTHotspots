@@ -1,5 +1,7 @@
 # DENSESTHotspots: Discrete Empirical Null for Sparse Estimation and Simultaneous Testing for Hotspots
 
+**How many mutations at one protein position is too many to be chance? A two-stage test with an empirical null for counts with many zeros: at or below a cutoff is chance, between two cutoffs is tested, at or above the second is flagged.**
+
 [![CI](https://github.com/gauranii/DENSESTHotspots/actions/workflows/ci.yml/badge.svg)](https://github.com/gauranii/DENSESTHotspots/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
