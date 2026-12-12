@@ -29,13 +29,14 @@ To cite, see [Citation](#citation). The code is under the MIT License.
 Which positions of a protein domain carry more somatic mutations in tumors
 than chance would give? Most positions carry few or none, so the counts have
 far more zeros than a Poisson null allows, and the null that is chosen
-decides how many positions are found. The paper takes the counts at or below an unknown cutoff C as the
-null and fits a zero-inflated generalized Poisson (ZIGP), zero-inflated
-Poisson (ZIP), generalized Poisson (GP) or Poisson (P) distribution to them by
-an EM algorithm that treats the counts above C as missing. C is chosen by one
-of two criteria (C1, C2), and the positions are then tested by a one-stage
-(local FDR), a two-stage and Storey's FDR procedure. The paper studies this
-in simulations and on six protein domains from The Cancer Genome Atlas.
+decides how many positions are found. The paper takes the counts at or below
+an unknown cutoff C as the null and fits a zero-inflated generalized Poisson
+(ZIGP), zero-inflated Poisson (ZIP), generalized Poisson (GP) or Poisson (P)
+distribution to them by an EM algorithm that treats the counts above C as
+missing. C is chosen by one of two criteria (C1, C2), and the positions are
+then tested by a one-stage (local FDR), a two-stage and Storey's FDR
+procedure. The paper studies this in simulations and on six protein domains
+from The Cancer Genome Atlas.
 
 ```r
 source("R/setup.R")
@@ -52,12 +53,13 @@ Figures S1 to S12; Figure 3 shows protein structures and has no code) and
 checks each one against the published paper. The simulation tables read the
 archived replications; everything else is recomputed.
 
-The code exists twice, in R (`R/`, `scripts/`) and in Python (`python/`).
-The Python version is an independent second implementation, a check of the
-paper's numbers: it gives the same numbers as R, cell by cell for the tables
-and mark by mark for the figures, so the results do not depend on one
-language or one set of libraries. A Nix flake pins R, Python and every
-package, so the checks run the same way on any machine.
+The code exists twice, in R (`R/`, `scripts/`) and in Python (`python/`; the
+Python package is `zinull`). The Python version is an independent second
+implementation, a check of the paper's numbers: it gives the same numbers as
+R, cell by cell for the tables and mark by mark for the figures, so the
+results do not depend on one language or one set of libraries. A Nix flake
+pins R, Python and every package, so the checks run the same way on any
+machine.
 
 ## Running
 
@@ -108,6 +110,7 @@ Please cite the paper when you use this code:
   title   = {Empirical Null Estimation Using Zero-Inflated Discrete Mixture Distributions and its Application to Protein Domain Data},
   journal = {Biometrics},
   volume  = {74},
+  number  = {2},
   pages   = {458--471},
   year    = {2018},
   doi     = {10.1111/biom.12779}
