@@ -10,20 +10,19 @@
 #          are not stored. The LaTeX source of the article is read as a
 #          cross-check of Tables 1 to 3; cells that differ from the published
 #          text, and cells that could not be read, are listed on stderr.
-# Usage:   python3 checks/extract_paper_values.py [article.txt [article.tex
-#          [supplement.tex]]] > checks/paper_values.csv
-#          article.txt is `pdftotext -layout` of the published PDF.
+# Usage:   python3 checks/extract_paper_values.py article.txt article.tex
+#          supplement.tex > checks/paper_values.csv
+#          article.txt is `pdftotext -layout` of the published PDF;
+#          article.tex and supplement.tex are the LaTeX sources of the
+#          article and of its web supplement.
 # -----------------------------------------------------------------------------
 import csv
-import os
 import re
 import sys
 
-DRIVE = os.path.expanduser('~/ms')
-defaults = [os.path.join(DRIVE, 'pub.txt'),
-            os.path.join(DRIVE, 'THESIS/PROPOSAL/BIOMETRICS/biometrics0710.tex'),
-            os.path.join(DRIVE, 'BIOMETRICS/Web-based Supplementary Materials 0710.tex')]
-pub_path, tex_path, supp_path = sys.argv[1:4] + defaults[len(sys.argv) - 1:]
+if len(sys.argv) != 4:
+    sys.exit('usage: extract_paper_values.py article.txt article.tex supplement.tex > paper_values.csv')
+pub_path, tex_path, supp_path = sys.argv[1:4]
 
 MODELS = ['ZIGP', 'ZIP', 'GP', 'P']
 SIMULATION = [f'{p}_{s}' for p in ('two_stage', 'one_stage', 'storey') for s in ('R', 'FDR', 'TPR')]
