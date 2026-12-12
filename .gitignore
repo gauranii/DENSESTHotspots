@@ -57,8 +57,7 @@ po/*~
 # RStudio Connect folder
 rsconnect/
 
-# Subject-level data and generated outputs of the paper scripts
-/data/04_coherence_SNPs/
+# Generated outputs of the paper scripts
 /results/
 /figures/
 /result
