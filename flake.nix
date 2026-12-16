@@ -15,14 +15,16 @@
       ];
       forEachSystem = f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
 
-      # R with the packages the scripts load (ggplot2) and the package that
-      # runs the unit tests (testthat).
+      # R with the packages the scripts load (ggplot2), the package that
+      # runs the unit tests (testthat) and Rcpp, which compiles the C++
+      # files of rcpp/src/.
       rEnv =
         pkgs:
         pkgs.rWrapper.override {
           packages = with pkgs.rPackages; [
             ggplot2
             testthat
+            Rcpp
           ];
         };
 

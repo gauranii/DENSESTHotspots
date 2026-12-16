@@ -76,6 +76,11 @@ the paper. `checks/PYTHON.md` records the comparison of R with Python. Every
 function in R and Python has unit tests, and GitHub runs `nix flake check` on
 every push.
 
+`rcpp/` is a faster version: the EM fit, 90% of the run time, in C++
+(Rcpp), the rest the same R code. It gives replications `identical()` to
+the R version, about 9 times faster (`checks/RCPP.md`,
+`checks/BENCHMARK.md`; tests: `nix develop -c Rscript rcpp/tests/testthat.R`).
+
 ## Data
 
 - **Protein domain mutation counts** (`data/realdata.txt`): somatic mutations
