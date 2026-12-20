@@ -251,6 +251,7 @@ R        4.6.1
   ps           1.9.3
   R6           2.6.1
   RColorBrewer 1.1-3
+  Rcpp         1.1.2
   rlang        1.3.0
   rpart        4.1.27
   rprojroot    2.1.1
