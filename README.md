@@ -1,4 +1,4 @@
-# DENSESTHotspots: Discrete Empirical Null for Sparse Estimation and Simultaneous Testing for Hotspots
+# DENSESTHotspots: <ins>D</ins>iscrete <ins>E</ins>mpirical <ins>N</ins>ull for <ins>S</ins>parse <ins>E</ins>stimation and <ins>S</ins>imultaneous <ins>T</ins>esting for Hotspots
 
 **How many mutations at one protein position is too many to be chance? A two-stage test with an empirical null for counts with many zeros: at or below a cutoff is chance, between two cutoffs is tested, at or above the second is flagged.**
 
