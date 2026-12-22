@@ -62,9 +62,9 @@ and one is a parameter that its model does not have (NA here, a number in
 print). The real-data tables are compared when the data file is in place.
 
 The code exists twice, in R (`R/`, `scripts/`) and in Python (`python/`; the
-Python package is `zinull`). The Python version is an independent second
-implementation, a check of the paper's numbers: it gives the same numbers as
-R, cell by cell for the tables and mark by mark for the figures, so the
+Python package is `zinull`). The Python version is a second implementation
+in another language, written to give the same numbers as R: they are equal
+cell by cell for the tables and mark by mark for the figures, so the
 results do not depend on one language or one set of libraries. A Nix flake
 pins R, Python and every package, so the checks run the same way on any
 machine.

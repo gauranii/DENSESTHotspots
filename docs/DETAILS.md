@@ -143,7 +143,7 @@ Commands and run times:
 | Paper | Command | Default | With `--rerun` |
 |---|---|---|---|
 | Tables 1, 2, Web Tables S2 to S15 | `nix run .#table1` and so on | about 1 s each | 18 to 30 min per group of three settings, 6 cores |
-| Table 3, Web Table S16 | `nix run .#table3`, `nix run .#webtableS16` | about 20 s each (always computed from the data) | same |
+| Table 3, Web Table S16 | `nix run .#table3`, `nix run .#webtableS16` | about 7 s each (always computed from the data) | same |
 | Figures and web figures | `nix run .#fig1` and so on | a few seconds each (always computed) | same |
 | All 24 simulation settings | the 8 simulation table scripts with `--rerun` | | about 3 h, 6 cores |
 
