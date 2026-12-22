@@ -13,7 +13,8 @@ import sys
 out = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__))
 tables = list(csv.DictReader(open(os.path.join(out, 'tables.csv'))))
-figures = list(csv.DictReader(open(os.path.join(out, 'figures.csv'))))
+figures_csv = os.path.join(out, 'figures.csv')
+figures = list(csv.DictReader(open(figures_csv))) if os.path.exists(figures_csv) else None
 paper = list(csv.DictReader(open(os.path.join(here, 'paper_values.csv'))))
 ORDER = ['1', '2', '3'] + [f'S{n}' for n in range(2, 17)]
 HEADS = {'two_stage': 'Two-stage', 'one_stage': 'One-stage', 'storey': "Storey's FDR"}
@@ -57,12 +58,17 @@ for n in ORDER:
                   f" | {'equal' if all(r['equal'] == 'True' for r in of.values()) else 'differs'} |")
     md.append('')
 md += ['## Figures 1 and 2 and Web Figures S1 to S12', '',
-       'Every figure is compared with the published file (`archive/figures/`) by the',
+       'Every figure is compared with the published file (`archive/figures/`, not in',
+       'the repository) by the',
        'marks in the two PDF files. Histograms: the number of bars of each barplot,',
        'and the largest leftover of the bar heights (after one scale per panel) and',
        'of the bar positions (after one affine map). Point-and-line plots: the number',
        'of points of each series, and the largest leftover of the point positions',
        'after one affine map per axis.', '']
+if figures is None:
+    md += ['Skipped: the published figure files are not in `archive/figures/`.']
+    print('\n'.join(md))
+    sys.exit(0)
 for kind, title in [('histogram', 'Histograms'), ('points', 'Point-and-line plots')]:
     of = [r for r in figures if r['kind'] == kind]
     md += [f"{title}: {sum(r['result'] == 'matches' for r in of)} of {len(of)} match, "

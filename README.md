@@ -52,7 +52,7 @@ two_stage_count(x, fits[1, ], level = 0.10)  # positions rejected: ZIGP null, cr
 It rebuilds every table and figure of the paper and its web supplement that
 comes from code (Tables 1 to 3, Web Tables S2 to S16, Figures 1 and 2, Web
 Figures S1 to S12; Figure 3 shows protein structures and has no code) and
-checks each one against the published paper. The simulation tables read the
+checks each table against the published paper. The simulation tables read the
 archived replications; everything else is recomputed.
 
 The comparison is a written report, not a pass/fail test: the check passes
@@ -101,6 +101,9 @@ the R version, about 9 times faster (`checks/RCPP.md`,
   Table 3, Web Table S16, Figure 2 and Web Figures S7 to S12 are skipped.
 - **Simulation study**: every replication is archived in
   `archive/simulation/`; `--rerun` recomputes them.
+- **Published figures**: not in the repository (they belong to the
+  journal). Put the figure files in `archive/figures/` to compare each
+  figure with them; without them, that comparison is skipped.
 
 ## More detail
 

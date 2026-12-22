@@ -67,5 +67,7 @@ __pycache__/
 
 # Output of checks/run_checks.sh, written when the checks are run
 /checks/RESULTS.md
+# Published figure files (they belong to the journal), not included
+/archive/figures/
 # Protein domain counts (TCGA), not included in the repository
 /data/realdata.txt

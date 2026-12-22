@@ -17,7 +17,7 @@ Everything beyond the overview in the [README](../README.md): the file layout, h
 | `R/plots.R` | Histograms and null-fit plots |
 | `scripts/` | One script per table or figure |
 | `archive/simulation/` | All replications of the simulation study, one file per setting and true cutoff, which the table scripts read |
-| `archive/figures/` | The published figure files that come from code, under the names the scripts give their figures |
+| `archive/figures/` | The published figure files that come from code (not in the repository, see Data) |
 | `archive/collect_simulation.R` | Combines the replication files of a rerun into `archive/simulation/` |
 | `data/realdata.txt` | Mutation counts of the six protein domains (not in the repository, see Data) |
 | `python/zinull/` | The same modules in Python (`zigp.py`, `em.py`, `cutoff.py`, `fdr.py`, `simulation.py`, `real_data.py`, `figure_data.py`, `plots.py`, `setup.py`), with `rng.py` (the random numbers of R), `rbase.py` and `rmath.py` (R's arithmetic and the probability functions it calls) |
@@ -133,10 +133,10 @@ for each null model and cutoff criterion.
 | Web Tables S8 to S11 | `webtableS8_bias_geometric.R` to `webtableS11_bias_binomial.R` | `archive/simulation/` (C = 1) | `results/WebTableS<N>_bias_<f1>-pi0<pi0>_C1.csv` | every cell against the paper (`checks/paper_values.csv`); R against Python, cell by cell |
 | Web Tables S12 to S15 | `webtableS12_simulation_geometric.R` to `webtableS15_simulation_binomial.R` | `archive/simulation/` (C = 1) | `results/WebTableS<N>_simulation_<f1>-pi0<pi0>_C1.csv` | every cell against the paper (`checks/paper_values.csv`); R against Python, cell by cell |
 | Web Table S16 | `webtableS16_protein_estimates.R` | `data/realdata.txt` | `results/WebTableS16_protein_estimates.csv` | every cell against the paper (`checks/paper_values.csv`); R against Python, cell by cell |
-| Figure 1 | `fig1_simulation_histograms.R` | none (simulated data, seed 889302) | `Fig1A_simulation_histogram_ZIP1-geometric.pdf` to `Fig1F_simulation_histogram_ZIGP4-binomial.pdf` | marks of each PDF against the published file of the same name in `archive/figures/`; R against Python, mark by mark |
-| Figure 2 | `fig2_protein_histograms.R` | `data/realdata.txt` | `Fig2A_protein_histogram_cd00031.pdf` to `Fig2F_protein_histogram_pfam00001.pdf` | marks of each PDF against the published file of the same name in `archive/figures/`; R against Python, mark by mark |
-| Web Figures S1 to S6 | `webfigS1_simulation_histograms.R` to `webfigS6_simulation_histograms.R` | none (simulated data, seed 889302) | `FigS<N><A-C>_simulation_histogram_<setting>-<f1>.pdf` | marks of each PDF against the published file of the same name in `archive/figures/`; R against Python, mark by mark |
-| Web Figures S7 to S12 | `webfigS7_protein_null_fit.R` to `webfigS12_protein_null_fit.R` | `data/realdata.txt` | `FigS<N><A,B>_protein_null-fit_<domain>_<C1,C2>.pdf` | marks of each PDF against the published file of the same name in `archive/figures/`; R against Python, mark by mark |
+| Figure 1 | `fig1_simulation_histograms.R` | none (simulated data, seed 889302) | `Fig1A_simulation_histogram_ZIP1-geometric.pdf` to `Fig1F_simulation_histogram_ZIGP4-binomial.pdf` | R against Python, mark by mark; against the published file of the same name when it is in `archive/figures/` |
+| Figure 2 | `fig2_protein_histograms.R` | `data/realdata.txt` | `Fig2A_protein_histogram_cd00031.pdf` to `Fig2F_protein_histogram_pfam00001.pdf` | R against Python, mark by mark; against the published file of the same name when it is in `archive/figures/` |
+| Web Figures S1 to S6 | `webfigS1_simulation_histograms.R` to `webfigS6_simulation_histograms.R` | none (simulated data, seed 889302) | `FigS<N><A-C>_simulation_histogram_<setting>-<f1>.pdf` | R against Python, mark by mark; against the published file of the same name when it is in `archive/figures/` |
+| Web Figures S7 to S12 | `webfigS7_protein_null_fit.R` to `webfigS12_protein_null_fit.R` | `data/realdata.txt` | `FigS<N><A,B>_protein_null-fit_<domain>_<C1,C2>.pdf` | R against Python, mark by mark; against the published file of the same name when it is in `archive/figures/` |
 
 Commands and run times:
 
@@ -158,7 +158,8 @@ the defaults of its script and compares it with the paper:
   printed in the paper (`checks/paper_values.csv`), after rounding the
   computed value to the decimals of the printed cell (`check_tables.py`);
 - every figure against the published file of the same name in
-  `archive/figures/`, by the marks in the two PDF files
+  `archive/figures/`, when the published files are there (they are not in
+  the repository; otherwise this step is skipped), by the marks in the two PDF files
   (`check_figures.py`): the bars of each histogram (same number of bars,
   heights proportional), and the points of each series of a null-fit plot
   (same number of points, same positions after one affine map per axis).
@@ -199,7 +200,10 @@ x86_64 has not been compared.
   back exactly. ZIP1 to ZIGP8 are the 12 settings of the paper; the tables
   of the contaminated null (C = 1) label them MZIP1 to MZIGP8.
 - **Published figures** (`archive/figures/`): the figure files of the
-  article and the web supplement that come from code.
+  article and the web supplement that come from code. They belong to the
+  journal and are not in the repository. With them in `archive/figures/`
+  (or in the folder named by `ZINULL_FIGURES`), the checks compare every
+  figure with its published file; without them, that step is skipped.
 
 ## Software versions
 
