@@ -229,6 +229,17 @@
           cp $TMPDIR/unit-r.txt $out
         '';
 
+        # The unit tests of the Rcpp version (testthat, rcpp/tests/testthat/);
+        # the C++ code is compiled here.
+        unit-rcpp = pkgs.runCommand "zinull-unit-rcpp" { nativeBuildInputs = [ (rEnv pkgs) ]; } ''
+          export HOME=$TMPDIR ZINULL_RCPP_CACHE=$TMPDIR/rcpp
+          export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+          set -o pipefail
+          cd ${self}
+          Rscript rcpp/tests/testthat.R | tee $TMPDIR/unit-rcpp.txt
+          cp $TMPDIR/unit-rcpp.txt $out
+        '';
+
         # The unit tests of every function in python/zinull/ (pytest,
         # python/tests/); the values of R they compare with are stored in
         # python/tests/r_values.json.

@@ -55,6 +55,12 @@ Figures S1 to S12; Figure 3 shows protein structures and has no code) and
 checks each one against the published paper. The simulation tables read the
 archived replications; everything else is recomputed.
 
+The comparison is a written report, not a pass/fail test: the check passes
+when every output can be built. In the simulation tables, 5,179 of 5,183
+cells equal the printed ones. Three of the other four differ by at most 0.05,
+and one is a parameter that its model does not have (NA here, a number in
+print). The real-data tables are compared when the data file is in place.
+
 The code exists twice, in R (`R/`, `scripts/`) and in Python (`python/`; the
 Python package is `zinull`). The Python version is an independent second
 implementation, a check of the paper's numbers: it gives the same numbers as
@@ -83,7 +89,7 @@ every push.
 `rcpp/` is a faster version: the EM fit, 90% of the run time, in C++
 (Rcpp), the rest the same R code. It gives replications `identical()` to
 the R version, about 9 times faster (`checks/RCPP.md`,
-`checks/BENCHMARK.md`; tests: `nix develop -c Rscript rcpp/tests/testthat.R`).
+`checks/BENCHMARK.md`). `nix flake check` runs its tests too.
 
 ## Data
 

@@ -86,15 +86,17 @@ function is called by its test file).
 |---|---|---|
 | R, testthat | `tests/testthat/test-<module>.R`, one per file of `R/` | ZIGP probabilities, distribution function and random numbers against their definitions and cases worked by hand; the EM steps and fits on known nulls; the cutoff criteria and the bound D; the three procedures on cases worked by hand; the simulation settings, seeds, exact storage of the replications and the first archived replication of ZIP1; the reader (with its message when the data file is missing) and the rows of Table 3 and Web Table S16; arguments and paths; the data and files of every plot |
 | Python, pytest | `python/tests/test_<module>.py`, one per file of `python/zinull/` | Every function against the value R computes for the same input (`python/tests/r_values.json`, written by `make_r_values.R`), double for double; R's random numbers, arithmetic and probability functions (`test_rng.py`, `test_rbase.py`, `test_rmath.py`) |
+| Rcpp, testthat | `rcpp/tests/testthat/test-rcpp.R` | The C++ EM fits against the R ones |
 
 ```sh
-nix run .#test                                   # both suites, in the working tree
+nix run .#test                                   # the R and the Python suite, in the working tree
 nix develop -c Rscript tests/testthat.R          # the R suite
 nix develop -c python -m pytest python/tests     # the Python suite
+nix develop -c Rscript rcpp/tests/testthat.R     # the Rcpp suite
 ```
 
-`nix flake check` runs the R suite as `checks.unit-r` and the Python suite as
-`checks.unit-python`, in the sandbox, without network access.
+`nix flake check` runs the R suite as `checks.unit-r`, the Python suite as
+`checks.unit-python` and the Rcpp suite as `checks.unit-rcpp`, in the sandbox, without network access.
 
 Every function that draws random numbers takes its seed where it draws
 (`generate_zigp()`, `simulate_geometric_mixture()`,
