@@ -25,7 +25,11 @@ Everything beyond the overview in the [README](../README.md): the file layout, h
 | `tests/` | Unit tests of every function in `R/` (testthat): `testthat/test-<module>.R`, run by `testthat.R` |
 | `python/tests/` | Unit tests of every function in `python/zinull/` (pytest): `test_<module>.py`, compared double for double with values computed by R (`make_r_values.R`, stored in `r_values.json`) |
 | `checks/` | The numbers printed in the paper (`paper_values.csv`, and `extract_paper_values.py`, which read them), the comparison scripts; `check_python.sh`, which compares the outputs of the R and the Python scripts, and its result (`PYTHON.md`, with the stored comparisons `python_archive.csv` and `python_rerun.csv`); `versions.sh`, which prints the software versions |
-| `flake.nix`, `flake.lock`, `scripts.nix` | Pinned environment (R with ggplot2 and testthat; Python with numpy, pandas, matplotlib, numba and pytest), one command per output in R and in Python, and the checks |
+| `checks/check_equivalence.R` | Compares the original 2017 functions with `R/` on the same seeds (needs the original script, not in the repository) |
+| `rcpp/` | The EM fits in C++ (`src/em.cpp`), their loader (`R/load.R`) and tests |
+| `checks/RCPP.md`, `checks/BENCHMARK.md`, `checks/benchmark.R` | The C++ version against R: same results, and the run times |
+| `CITATION.cff`, `LICENSE` | How to cite; the MIT License |
+| `flake.nix`, `flake.lock`, `scripts.nix` | Pinned environment (R with ggplot2, testthat and Rcpp; Python with numpy, pandas, matplotlib, numba and pytest), one command per output in R and in Python, and the checks |
 | `.github/workflows/ci.yml` | Continuous integration: `nix flake check` on every push and pull request |
 | `docs/DETAILS.md` | This file |
 
@@ -34,10 +38,10 @@ Everything beyond the overview in the [README](../README.md): the file layout, h
 With [Nix](https://nixos.org) (flakes enabled), from the repository root:
 
 ```sh
-nix run .#table3        # one output: table1 to table3, webtableS2 to webtableS16,
+nix run .#table1        # one output: table1 to table3, webtableS2 to webtableS16,
                         # fig1, fig2, webfigS1 to webfigS12
 nix run .#all           # every output
-nix run .#py-table3     # the same output with the Python scripts (py-table1, ..., py-webfigS12, py-all)
+nix run .#py-table1     # the same output with the Python scripts (py-table1, ..., py-webfigS12, py-all)
 nix flake check         # build every output, compare it with the paper, compare R with Python, run the unit tests
 nix run .#test          # the unit tests of the R and the Python code
 nix run .#versions      # print the software versions

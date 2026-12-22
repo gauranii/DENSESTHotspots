@@ -38,6 +38,8 @@ then tested by a one-stage (local FDR), a two-stage and Storey's FDR
 procedure. The paper studies this in simulations and on six protein domains
 from The Cancer Genome Atlas.
 
+With the data file in place (see [Data](#data)):
+
 ```r
 source("R/setup.R")
 x <- read_domains(PATHS$data)$cd00054        # mutation counts of 90 positions
@@ -66,9 +68,9 @@ machine.
 With [Nix](https://nixos.org) (flakes enabled), from the repository root:
 
 ```sh
-nix run .#table3        # one output: table1 to table3, webtableS2 to webtableS16, fig1, fig2, webfigS1 to webfigS12
+nix run .#table1        # one output: table1 to table3, webtableS2 to webtableS16, fig1, fig2, webfigS1 to webfigS12
 nix run .#all           # every output, in R
-nix run .#py-table3     # the same output from the Python code (py-all for every one)
+nix run .#py-table1     # the same output from the Python code (py-all for every one)
 nix flake check         # build everything, compare with the paper and R with Python, run the tests
 nix run .#help          # every command
 ```

@@ -13,7 +13,7 @@
 # Usage:   source("R/setup.R")
 #          source("rcpp/R/load.R")
 #          select_null_fits(x)   # now with the EM fits in C++
-# Source:  R/setup.R (the loader of the R version); the rcpp/ of R011.
+# Source:  R/setup.R (the loader of the R version).
 # -----------------------------------------------------------------------------
 
 # The C++ files, one per R file with a function in C++.

@@ -12,11 +12,11 @@
 #          one-stage R (and so its FDR) is every position with a local FDR
 #          below the level, as in the printed tables; FINAL R CODES.R adds
 #          its true and false discoveries instead.
-# Inputs:  FINAL R CODES.R in the folder named by R009_RUNS (the original runs,
-#          not part of this repository); data/realdata.txt (or ZINULL_DATA).
+# Inputs:  FINAL R CODES.R in the folder named by ZINULL_ORIGINAL_RUNS (the
+#          original runs, not part of this repository); data/realdata.txt (or ZINULL_DATA).
 # Outputs: prints one line per comparison and a summary; exit status 1 unless
 #          every comparison agrees to 1e-12 with the same missing cells.
-# Usage:   R009_RUNS=/path/to/run/folder Rscript checks/check_equivalence.R
+# Usage:   ZINULL_ORIGINAL_RUNS=/path/to/run/folder Rscript checks/check_equivalence.R
 #          [--runs=2] [--cutoffs=5] [--cores=2]
 #          --cutoffs=5,1 also checks C = 1. About 4 minutes on 2 cores with
 #          the defaults, 7 with C = 1. Only the function definitions of the original file
@@ -29,9 +29,9 @@ here <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
 source(file.path(dirname(normalizePath(here)), "..", "R", "setup.R"))
 
 opts <- parse_args(list(runs = 2L, cutoffs = "5", cores = 2L))
-runs_dir <- Sys.getenv("R009_RUNS")
+runs_dir <- Sys.getenv("ZINULL_ORIGINAL_RUNS")
 if (!nzchar(runs_dir))
-  stop("Set R009_RUNS to the folder holding FINAL R CODES.R (not part of this repository).")
+  stop("Set ZINULL_ORIGINAL_RUNS to the folder holding FINAL R CODES.R (not part of this repository).")
 ORIGINAL_FILE <- file.path(runs_dir, "FINAL R CODES.R")
 stopifnot(file.exists(ORIGINAL_FILE))
 TOLERANCE <- 1e-12
